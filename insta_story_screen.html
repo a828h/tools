@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 780px;
+            width: 394px;
+            margin: 0 auto;
+            padding: 0;
+            /* border: 1px solid red; */
+        }
+
+        .phone-frame {
+            width: 394px;
+            height: 900px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Phone screen */
+        .phone-screen {
+            width: 394px;
+            height: 780px;
+            background: #000;
+            overflow: hidden;
+            position: relative;
+            /* border: 1px solid red; */
+        }
+
+
+        .story-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .story-image {
+            width: 100%;
+            /* height: 80%; */
+            object-fit: contain;
+            background: #000;
+            border-radius: 30px;
+        }
+
+        /* Progress bars at the top */
+        .progress-bars {
+            position: absolute;
+            top: 12px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #fff;
+            width: 0%;
+            border-top: 1px solid rgba(255, 255, 255, 1);
+            border-bottom: 1px solid rgba(255, 255, 255, 1);
+        }
+
+        /* Header */
+        .story-header {
+            position: absolute;
+            top: 24px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .watch-reel {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .watch-reel-icon {
+            width: 12px;
+            height: 12px;
+            fill: rgba(255, 255, 255, 0.8);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .user-avatar.has-image {
+            background: none;
+            color: transparent;
+        }
+
+        .username {
+            color: white;
+            font-weight: 400;
+            font-size: 12px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .story-time {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            font-weight: 200;
+            margin-left: 8px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-top: 2px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+            font-size: 20px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+        }
+
+
+        /* Reply input */
+        .story-reply {
+            position: absolute;
+            /* bottom: 50px; */
+            left: 10px;
+            right: 10px;
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 3px;
+        }
+
+        .reply-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.0);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            padding: 14px 18px;
+            color: white;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .reply-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .reply-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .send-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .send-icon {
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+        }
+
+        /* Tap zones for navigation */
+        .tap-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 30%;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .tap-zone-left {
+            left: 0;
+        }
+
+        .tap-zone-right {
+            right: 0;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                width: 100vw;
+                height: 100vh;
+            }
+            
+            .phone-frame {
+                width: 100vw;
+                height: 100vh;
+            }
+            
+            .phone-screen {
+                width: 100vw;
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Phone screen -->
+    <div class="phone-screen">
+        <!-- Story container -->
+        <div class="story-container">
+            <!-- Progress bars -->
+            <div class="progress-bars">
+                <!-- Progress bars will be generated dynamically -->
+            </div>
+
+            <!-- Header -->
+            <div class="story-header">
+                <div class="user-info">
+                    <div class="user-avatar">F</div>
+                    <div class="user-details">
+                        <div style="display: flex; align-items: center;">
+                            <span class="username">nobitex.studio</span>
+                            <span class="story-time">17h</span>
+                        </div>
+                        <div class="watch-reel">
+                            <svg class="watch-reel-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <span>Watch full reel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="togglePlay()">
+                        <svg width="800px" height="800px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#000000" class="bi bi-three-dots-vertical">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story content -->
+            <img src="statics/insta_screen/kham.jpg" alt="Story" class="story-image">
+
+            <!-- Reply section -->
+            <div class="story-reply">
+                <input type="text" class="reply-input" placeholder="Send message">
+                <div class="send-icons">
+                    <span class="send-icon" onclick="sendHeart()">
+                        <svg version="1.1" id="svg2" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" sodipodi:docname="heart-empty.svg" inkscape:version="0.48.4 r9939" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="800px" viewBox="0 0 1200 1200" enable-background="new 0 0 1200 1200" xml:space="preserve">
+                            <path id="path11796" inkscape:connector-curvature="0" d="M832.486,46.17c-48.316,0.497-97.873,9.932-146.357,29.285l-2.201,0.934
+                                l-2.201,1.134c-30.735,15.652-58.748,35.232-83.651,58.436c-134.023-115.917-347.394-124.33-493.37,7.271l-1.468,1.334l-1.334,1.401
+                                C-26.152,279.721-23.153,485.712,53.607,648.474l0.667,1.268l0.667,1.334c90.404,167.407,259.216,309.652,413.054,426.596l0.4,0.333
+                                l0.333,0.268c9.897,7.256,26.915,22.257,46.562,37.022c19.646,14.766,41.839,30.948,74.312,37.156l7.271,1.4l7.338-0.601
+                                c34.082-2.939,47.452-15.523,69.843-29.617c22.391-14.095,47.177-31.986,72.645-51.565
+                                c50.202-38.595,102.147-83.079,136.351-114.804c0.44-0.409,1.166-0.997,1.601-1.401c0.071-0.06,0.13-0.14,0.2-0.2
+                                c72.052-61.482,143.423-132.361,203.926-215.732c0.019-0.025,0.048-0.041,0.065-0.066c0.114-0.153,0.22-0.313,0.334-0.467
+                                c95.955-129.193,142.502-303.295,86.987-474.825l-1.001-3.069l-1.334-2.869C1111.497,123.881,977.435,44.681,832.486,46.17z
+                                M834.221,151.702c104.434-2.402,195.973,53.518,241.415,149.158c41.99,133.897,5.693,270.32-72.512,375.364l-0.2,0.267
+                                l-0.199,0.268c-54.48,75.18-120.459,140.988-188.85,199.189l-0.867,0.801l-0.867,0.8c-30.797,28.667-82.925,73.323-130.547,109.935
+                                c-23.812,18.306-46.64,34.665-64.373,45.828c-6.668,4.197-13.008,7.059-18.212,9.272c-5.469-2.988-12.41-7.196-19.611-12.607
+                                c-14.5-10.897-29.94-24.809-46.763-37.224c-0.262-0.199-0.538-0.4-0.8-0.601c-149.294-113.553-306.55-251.435-382.169-390.44
+                                C88.275,470.559,90.954,313.58,177.683,221.344c117.926-104.852,293.123-82.057,380.5,25.549l42.56,52.366l41.159-53.433
+                                c23.682-30.723,51.943-54.21,86.253-72.044C764.118,159.733,799.849,152.492,834.221,151.702L834.221,151.702z"/>
+                        </svg>
+                    </span>
+                    <span class="send-icon" onclick="shareStory()">
+                        <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 108.3">
+                            <title>instagram-share</title>
+                            <path d="M96.14,12.47l-76.71-1.1,28.3,27.85L96.14,12.47ZM53.27,49l9.88,39.17L102.1,22,53.27,49ZM117,1.6a5.59,5.59,0,0,1,4.9,8.75L66.06,105.21a5.6,5.6,0,0,1-10.44-1.15L41.74,49,1.67,9.57A5.59,5.59,0,0,1,5.65,0L117,1.6Z"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        let isPaused = false;
+        let isMuted = true;
+        let currentStory = 0;
+        let totalStories = 1;
+
+        // Parse query string parameters
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            const progressParam = params.get('progress');
+            
+            return {
+                stories: parseInt(params.get('stories')) || 1,
+                current: parseInt(params.get('current')) || 1, // Which story is currently active (1-indexed)
+                progress: progressParam !== null ? parseFloat(progressParam) : (Math.random() * 10), // Random 0-10% if not specified
+                reply: params.get('reply') !== 'false', // Default true
+                image: params.get('image') || 'statics/insta_screen/kham.jpg',
+                avatar: params.get('avatar') || 'F', // Avatar text/initial
+                username: params.get('username') || 'nobitex.studio' // Username
+            };
+        }
+
+        // Initialize page with query parameters
+        function initializePage() {
+            const params = getQueryParams();
+            totalStories = params.stories;
+            currentStory = params.current - 1; // Convert to 0-indexed
+            
+            // Set image source
+            document.querySelector('.story-image').src = params.image;
+            
+            // Set user avatar and username
+            const avatarElement = document.querySelector('.user-avatar');
+            const usernameElement = document.querySelector('.username');
+            
+            // Check if avatar is an image URL or text
+            if (params.avatar.startsWith('http') || params.avatar.includes('.jpg') || params.avatar.includes('.png') || params.avatar.includes('.jpeg') || params.avatar.includes('.gif') || params.avatar.includes('.webp')) {
+                // It's an image URL
+                avatarElement.style.backgroundImage = `url(${params.avatar})`;
+                avatarElement.classList.add('has-image');
+                avatarElement.textContent = '';
+            } else {
+                // It's text/initial
+                avatarElement.style.backgroundImage = '';
+                avatarElement.classList.remove('has-image');
+                avatarElement.textContent = params.avatar;
+            }
+            
+            usernameElement.textContent = params.username;
+            
+            // Show/hide reply section
+            if (!params.reply) {
+                document.querySelector('.story-reply').style.display = 'none';
+            }
+            
+            // Generate progress bars
+            const progressContainer = document.querySelector('.progress-bars');
+            progressContainer.innerHTML = '';
+            
+            for (let i = 0; i < totalStories; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'progress-bar';
+                
+                const fill = document.createElement('div');
+                fill.className = 'progress-bar-fill';
+                fill.style.animation = 'none'; // No CSS animation
+                
+                if (i < currentStory) {
+                    // Previous bars are full (completed)
+                    fill.style.width = '100%';
+                } else if (i === currentStory) {
+                    // Current bar shows random or specified progress (static, no animation)
+                    fill.style.width = params.progress + '%';
+                } else {
+                    // Future bars are empty
+                    fill.style.width = '0%';
+                }
+                
+                bar.appendChild(fill);
+                progressContainer.appendChild(bar);
+            }
+        }
+
+        function togglePlay() {
+            isPaused = !isPaused;
+            
+            if (isPaused) {
+                document.querySelector('.icon-btn').textContent = '▶️';
+            } else {
+                document.querySelector('.icon-btn').textContent = '⏸';
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const btn = document.querySelectorAll('.icon-btn')[1];
+            btn.textContent = isMuted ? '🔇' : '🔊';
+        }
+
+        function closeStory() {
+            if (confirm('Close story?')) {
+                window.close();
+            }
+        }
+
+        function updateStoryProgress() {
+            const fills = document.querySelectorAll('.progress-bar-fill');
+            
+            fills.forEach((fill, index) => {
+                fill.style.animation = 'none';
+                
+                if (index < currentStory) {
+                    // Previous stories are completed
+                    fill.style.width = '100%';
+                } else if (index === currentStory) {
+                    // Current story is empty (static)
+                    fill.style.width = '0%';
+                } else {
+                    // Future stories are empty
+                    fill.style.width = '0%';
+                }
+            });
+        }
+
+        function sendHeart() {
+            console.log('Heart sent!');
+            // Add animation or send functionality here
+        }
+
+        function shareStory() {
+            console.log('Share story');
+            // Add share functionality here
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', initializePage);
+
+        // Hold to pause
+        let holdTimer;
+        document.querySelector('.story-container').addEventListener('mousedown', (e) => {
+            if (e.target.classList.contains('tap-zone')) return;
+            holdTimer = setTimeout(() => {
+                if (!isPaused) togglePlay();
+            }, 200);
+        });
+
+        document.querySelector('.story-container').addEventListener('mouseup', () => {
+            clearTimeout(holdTimer);
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,7 @@
+<svg id='Computer Battery Empty 1' width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><rect width='24' height='24' stroke='none' fill='#000000' opacity='0'/>
+
+
+<g transform="matrix(1.54 0 0 1.54 12 12)" >
+<path style="stroke: rgb(0,0,0); stroke-width: 1; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: round; stroke-miterlimit: 4; fill: none; fill-rule: nonzero; opacity: 1;" transform=" translate(-7, -7)" d="M 13.5 5.5 C 13.5 5.223857625084603 13.276142374915397 5 13 5 L 12 5 L 12 4 C 12 3.4477152501692068 11.552284749830793 3 11 3 L 1.5 3 C 0.9477152501692065 3 0.5 3.4477152501692068 0.5 4 L 0.5 10 C 0.5 10.552284749830793 0.9477152501692065 11 1.5 11 L 11 11 C 11.552284749830793 11 12 10.552284749830793 12 10 L 12 9 L 13 9 C 13.276142374915397 9 13.5 8.776142374915397 13.5 8.5 Z" stroke-linecap="round" />
+</g>
+</svg>
