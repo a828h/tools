@@ -143,6 +143,14 @@
         .user-avatar.has-image {
             background: none;
             color: transparent;
+            padding: 0;
+        }
+
+        .user-avatar.has-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
         }
 
         .username {
@@ -394,13 +402,12 @@
             
             // Check if avatar is an image URL or text
             if (params.avatar.startsWith('http') || params.avatar.includes('.jpg') || params.avatar.includes('.png') || params.avatar.includes('.jpeg') || params.avatar.includes('.gif') || params.avatar.includes('.webp')) {
-                // It's an image URL
-                avatarElement.style.backgroundImage = `url(${params.avatar})`;
+                // It's an image URL - create img element
+                avatarElement.innerHTML = `<img src="${params.avatar}" alt="Avatar">`;
                 avatarElement.classList.add('has-image');
-                avatarElement.textContent = '';
             } else {
                 // It's text/initial
-                avatarElement.style.backgroundImage = '';
+                avatarElement.innerHTML = '';
                 avatarElement.classList.remove('has-image');
                 avatarElement.textContent = params.avatar;
             }
